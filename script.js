@@ -14,6 +14,10 @@ let songs=[];
 let songIndex=0;
 let repeat=1;
 let repeatCount=0;
+let muteBtn=document.getElementById("muteBtn");
+let muted=false;
+let shuffleBtn=document.getElementById("shuffleBtn");
+let shuffle=false;
 musicFile.addEventListener("change", function(){
     let files=musicFile.files;
     for(let i=0; i<files.length; i++){
@@ -31,12 +35,27 @@ function showPlaylist(){
     playlist.innerHTML="";
     for(let i=0; i<songs.length; i++){
         let li=document.createElement("li");
-        li.innerText=songs[i].name;
-        li.onclick=function(){
+        let name=document.createElement("span");
+        name.innerText=songs[i].name;
+        name.onclick=function(){
             songIndex=i;
             loadSong();
             audio.play();
         };
+        let removeBtn=document.createElement("button");
+        removeBtn.innerText="Remove";
+        removeBtn.onclick=function(event){
+            event.stopPropagation();
+            songs.splice(i, 1);
+            audio.pause();
+            songIndex=0;
+            showPlaylist();
+            songName.innerText="No music selected";
+            artistName.innerText="Upload";
+            audio.src="";
+        };
+        li.appendChild(name);
+        li.appendChild(removeBtn);
         li.classList.toggle("active", i===songIndex);
         playlist.appendChild(li);
     }
@@ -55,10 +74,12 @@ function playPause(){
     let playPromise=audio.paused?audio.play():audio.pause();
 }
 function nextSong(){
-    songIndex++;
-    songIndex=songIndex%songs.length;
+    songIndex=[
+        (songIndex+1)%songs.length,
+        Math.floor(Math.random()*songs.length)
+    ][Number(shuffle)];
     loadSong();
-    audio.play();
+    audio.play()
 }
 function previousSong(){
     songIndex--;
@@ -133,3 +154,13 @@ audio.addEventListener("play", function(){
 audio.addEventListener("pause", function(){
     playBtn.innerText="Play";
 });
+function muteSong(){
+    muted=!muted;
+    audio.muted=muted;
+    muteBtn.innerText=["Mute", "Unmute"][Number(muted)];
+}
+function shuffleSong(){
+    shuffle=!shuffle;
+    shuffleBtn.innerText=["Shuffle: Off", "Shuffles: On"]
+    [Number(shuffle)];
+}
