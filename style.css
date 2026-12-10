@@ -83,8 +83,7 @@ button {
 .play-btn {
     background: magenta;
     color: white;
-    width: 55px;
-    padding: 1px;
+    padding: 5px 10px;
     border-radius: 10%;
 }
 .extra-controls {
@@ -133,4 +132,27 @@ button {
 .playlist li.active {
     background: magenta;
     color: white;
+}
+#muteBtn, #shuffleBtn{
+    background: magenta;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin: 5px;
+}
+.playlist li{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.playlist li span{
+    cursor: pointer;
+}
+.playlist li button{
+    background: blue;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
 }
