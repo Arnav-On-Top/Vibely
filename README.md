@@ -1,4 +1,4 @@
-An Music Player where user can upload music as an mp3 file. Playlist can be rearranged and repeat can be set to 1 2 3 or infinity. Also contains volume control and basic audio buttons like play, next and previous buttons.
+An Music Player where user can upload music as an mp3 file. Playlist can be rearranged and repeat can be set to 1 2 3 or infinity. Also contains volume control and basic audio buttons like play, next and previous buttons. Added mute, unmute, shuffle and remove button as a version 2
 
 To run it, click this link https://arnav-on-top.github.io/Vibely/ or click the link in the deployment.
 
@@ -19,7 +19,8 @@ CSS
 JavaScript
 
 Screenshot: 
-<img width="1917" height="967" alt="image" src="https://github.com/user-attachments/assets/b964f583-c5d5-4f47-8154-f81d586ff951" />
+<img width="1166" height="1020" alt="image" src="https://github.com/user-attachments/assets/3fcd50c2-56ed-439d-a0fb-28319d355bcb" />
+
 
 Reason To Make This:
 
